@@ -1,60 +1,64 @@
-// Лабораторная работа № 1. Вариант 26.
-// Тема: Механическая работа и мощность.
+// Лабораторная работа № 1. Вариант 25.
+// Тема: Потенциальная энергия (g = 9.81).
 // Выполнил: Черников Евгений.
 // Изменение внесено со второго компьютера (имитация синхронизации).
 #include <iostream>
+#include <clocale>
 using namespace std;
+const double G = 9.81;
 
-// ==== Расчётные функции варианта ====
-
-// 1. Механическая работа: A = F * s
-double calculateWork(double F, double s) {
-    return F * s;
+// Потенциальная энергия: E = m * g * h
+double potentialEnergy(double m, double h) {
+    return m * G * h;
 }
 
-// 2. Мощность: N = A / t
-double calculatePower(double A, double t) {
-    if (t == 0) {
-        cout << "Ошибка: время t не может быть равно 0!\n";
+// Высота через энергию: h = E / (m * g)
+double heightFromEnergy(double E, double m) {
+    if (m == 0) {
+        cout << "Ошибка: масса m не может быть равна 0!\n";
         return 0;
     }
-    return A / t;
+    return E / (m * G);
 }
 
-// 3. Работа через мощность и время: A = N * t
-double calculateWorkFromPower(double N, double t) {
-    return N * t;
+// Масса через энергию и высоту: m = E / (g * h)
+double massFromEnergy(double E, double h) {
+    if (h == 0) {
+        cout << "Ошибка: высота h не может быть равна 0!\n";
+        return 0;
+    }
+    return E / (G * h);
 }
 
-// ==== Главная функция: меню ====
 int main() {
+    setlocale(LC_ALL, ".UTF8");
     int choice;
-    double F, s, A, t, N;
+    double m, h, E;
 
     do {
-        cout << "\n*** Калькулятор. Вариант 26 ***\n";
-        cout << "1. Работа (A = F * s)\n";
-        cout << "2. Мощность (N = A / t)\n";
-        cout << "3. Работа через мощность (A = N * t)\n";
+        cout << "\n*** Калькулятор. Вариант 25 ***\n";
+        cout << "1. Потенциальная энергия (E = m * g * h)\n";
+        cout << "2. Высота через энергию (h = E / (m * g))\n";
+        cout << "3. Масса через энергию (m = E / (g * h))\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
 
         switch (choice) {
             case 1:
-                cout << "Введите силу F и расстояние s: ";
-                cin >> F >> s;
-                cout << "Работа A = " << calculateWork(F, s) << " Дж\n";
+                cout << "Введите массу m и высоту h: ";
+                cin >> m >> h;
+                cout << "Потенциальная энергия E = " << potentialEnergy(m, h) << " Дж\n";
                 break;
             case 2:
-                cout << "Введите работу A и время t: ";
-                cin >> A >> t;
-                cout << "Мощность N = " << calculatePower(A, t) << " Вт\n";
+                cout << "Введите энергию E и массу m: ";
+                cin >> E >> m;
+                cout << "Высота h = " << heightFromEnergy(E, m) << " м\n";
                 break;
             case 3:
-                cout << "Введите мощность N и время t: ";
-                cin >> N >> t;
-                cout << "Работа через мощность A = " << calculateWorkFromPower(N, t) << " Дж (расчет по N*t)\n";
+                cout << "Введите энергию E и высоту h: ";
+                cin >> E >> h;
+                cout << "Масса m = " << massFromEnergy(E, h) << " кг\n";
                 break;
             case 0:
                 cout << "Работа завершена.\n";
