@@ -53,7 +53,7 @@ int main() {
             case 3:
                 cout << "Введите мощность N и время t: ";
                 cin >> N >> t;
-                cout << "Работа A = " << calculateWorkFromPower(N, t) << " Дж\n";
+                cout << "Работа через мощность A = " << calculateWorkFromPower(N, t) << " Дж (расчет по N*t)\n";
                 break;
             case 0:
                 cout << "Работа завершена.\n";
