@@ -5,6 +5,7 @@
 #include <iostream>
 #include <clocale>
 using namespace std;
+
 const double G = 9.81;
 
 // Потенциальная энергия: E = m * g * h
@@ -14,19 +15,11 @@ double potentialEnergy(double m, double h) {
 
 // Высота через энергию: h = E / (m * g)
 double heightFromEnergy(double E, double m) {
-    if (m == 0) {
-        cout << "Ошибка: масса m не может быть равна 0!\n";
-        return 0;
-    }
     return E / (m * G);
 }
 
 // Масса через энергию и высоту: m = E / (g * h)
 double massFromEnergy(double E, double h) {
-    if (h == 0) {
-        cout << "Ошибка: высота h не может быть равна 0!\n";
-        return 0;
-    }
     return E / (G * h);
 }
 
@@ -46,23 +39,42 @@ int main() {
 
         switch (choice) {
             case 1:
-                cout << "Введите массу m и высоту h: ";
-                cin >> m >> h;
+                do {
+                    cout << "Введите массу m (> 0) и высоту h (> 0): ";
+                    cin >> m >> h;
+                    if (m <= 0 || h <= 0) {
+                        cout << "Ошибка: масса и высота должны быть положительными!\n";
+                    }
+                } while (m <= 0 || h <= 0);
                 cout << "Потенциальная энергия E = " << potentialEnergy(m, h) << " Дж\n";
                 break;
+
             case 2:
-                cout << "Введите энергию E и массу m: ";
-                cin >> E >> m;
+                do {
+                    cout << "Введите энергию E (> 0) и массу m (> 0): ";
+                    cin >> E >> m;
+                    if (E <= 0 || m <= 0) {
+                        cout << "Ошибка: энергия и масса должны быть положительными!\n";
+                    }
+                } while (E <= 0 || m <= 0);
                 cout << "Высота h = " << heightFromEnergy(E, m) << " м\n";
                 break;
+
             case 3:
-                cout << "Введите энергию E и высоту h: ";
-                cin >> E >> h;
+                do {
+                    cout << "Введите энергию E (> 0) и высоту h (> 0): ";
+                    cin >> E >> h;
+                    if (E <= 0 || h <= 0) {
+                        cout << "Ошибка: энергия и высота должны быть положительными!\n";
+                    }
+                } while (E <= 0 || h <= 0);
                 cout << "Масса m = " << massFromEnergy(E, h) << " кг\n";
                 break;
+
             case 0:
                 cout << "Работа завершена.\n";
                 break;
+
             default:
                 cout << "Такого пункта нет.\n";
         }
